@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_cloudevents_core;
 import std;
 
 fn valid_ce_key(k: const u8[:]) -> bool {

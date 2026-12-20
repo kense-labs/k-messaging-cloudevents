@@ -1,6 +1,6 @@
 namespace messaging_cloudevents;
 import std;
-import .internal.core;
+import .internal.messaging_cloudevents_core;
 
 struct CloudEvent {
     ok:         bool = false,
@@ -39,7 +39,7 @@ fn parse_event(doc: const u8[:]) -> CloudEvent {
                 }
                 let k = line[..eq];
                 let v = line[eq + 1..];
-                if !core::valid_ce_key(k) {
+                if !messaging_cloudevents_core::valid_ce_key(k) {
                     return CloudEvent { ok: false, rc: 1, .. };
                 }
                 if k == "specversion" { has_ver = true; ver_ok = v == "1.0"; }
