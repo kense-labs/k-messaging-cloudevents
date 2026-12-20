@@ -18,5 +18,15 @@ fn main() {
     // 03: data-less valid event
     let r2 = messaging_cloudevents::parse_event("specversion=1.0\nid=2\nsource=/s\ntype=ping");
     assert(r2.ok && !r2.has_data && r2.attr_count == 4);
+    // diagnostic coverage
+    assert(messaging_cloudevents::cloudevents_diagnostic(0) == "ok");
+    assert(messaging_cloudevents::cloudevents_diagnostic(1) == "malformed_cloudevent_attribute");
+    assert(messaging_cloudevents::cloudevents_diagnostic(2) == "unsupported_specversion");
+    assert(messaging_cloudevents::cloudevents_diagnostic(3) == "missing_required_context_attribute");
+    assert(messaging_cloudevents::cloudevents_diagnostic(99) == "unknown_cloudevents_error");
+    assert(messaging_cloudevents::cloudevents_diagnostic(-1) == "unknown_cloudevents_error");
+    // edge coverage
+    let e4 = messaging_cloudevents::parse_event("noequals\nspecversion=1.0");
+    assert(!e4.ok && e4.rc == 1);
     print("E2E OK");
 }
