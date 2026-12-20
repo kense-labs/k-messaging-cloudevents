@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d9cc8ca442a309083cc04ff4c782d8f5f665c57c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a7beabb6555e6c88c1789f5a69da28bbfaee232f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为CNCF CloudEvents v1.0 规范校验：强制 specversion="1.0" 及必填上下文属性 id/source/type，提取扩展与载荷大小。
 - [独立判据及枚举](model.k) 生成 8 个观察值，期望为真的有 2 个，为假的有 6 个。
 - 输入边界为规范版本号、必填属性 id/source/type 完整与缺失、属性行语法错误组合。

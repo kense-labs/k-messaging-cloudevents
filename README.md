@@ -1,6 +1,6 @@
 # k-messaging-cloudevents
 
-K0576 · 云事件标准 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0576 · 云事件标准 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CNCF CloudEvents v1.0 规范校验：强制 specversion="1.0" 及必填上下文属性 id/source/type，提取扩展与载荷大小。
 
@@ -11,7 +11,7 @@ CNCF CloudEvents v1.0 规范校验：强制 specversion="1.0" 及必填上下文
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_cloudevents;`：
 
 ```sh
-k add kense-labs/k-messaging-cloudevents --version "^0.1.0"
+k add kense-labs/k-messaging-cloudevents --version "^0.1.1"
 k lock
 k audit
 ```
