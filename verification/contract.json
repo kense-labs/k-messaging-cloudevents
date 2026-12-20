@@ -1,0 +1,8 @@
+{
+  "scope": "CNCF CloudEvents v1.0 规范校验：强制 specversion=\"1.0\" 及必填上下文属性 id/source/type，提取扩展与载荷大小。",
+  "domain": "规范版本号、必填属性 id/source/type 完整与缺失、属性行语法错误组合。",
+  "mutant": [
+    "!has_id || !has_src || !has_type",
+    "!has_id && !has_src && !has_type"
+  ]
+}
