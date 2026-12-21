@@ -9,7 +9,7 @@ struct CloudEvent {
     has_data:   bool = false,
 }
 
-fn cloudevents_diagnostic(rc: i64) -> const u8[:] {
+inline fn cloudevents_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_cloudevent_attribute"; }
     if rc == 2 { return "unsupported_specversion"; }
@@ -18,7 +18,7 @@ fn cloudevents_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Lines: "key=val\n"
-fn parse_event(doc: const u8[:]) -> CloudEvent {
+inline fn parse_event(doc: const u8[:]) -> CloudEvent {
     var ver_ok = false;
     var has_ver = false;
     var has_id = false;
